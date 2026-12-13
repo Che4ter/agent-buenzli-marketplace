@@ -1,0 +1,73 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex session_start",
+            "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex session_start }",
+            "timeout": 30,
+            "statusMessage": "Loading the project rule digest",
+            "additionalContextLimit": 16000
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex subagent_start",
+            "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex subagent_start }",
+            "timeout": 20,
+            "statusMessage": "Loading the project rule digest",
+            "additionalContextLimit": 16000
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|exec_command)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex pre_shell",
+            "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex pre_shell }",
+            "timeout": 90
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex post_edit",
+            "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex post_edit }",
+            "timeout": 120,
+            "statusMessage": "Checking edited Elixir lines",
+            "additionalContextLimit": 8000
+          }
+        ]
+      },
+      {
+        "matcher": "^(Bash|exec_command)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex post_shell",
+            "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex post_shell }",
+            "timeout": 90,
+            "statusMessage": "Checking edited Elixir lines"
+          }
+        ]
+      }
+    ]
+  }
+}

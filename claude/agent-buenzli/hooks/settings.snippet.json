@@ -1,0 +1,71 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude session_start",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude subagent_start",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "InstructionsLoaded": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude instructions_loaded"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude pre_shell",
+            "timeout": 90
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude post_edit",
+            "timeout": 110
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude post_shell",
+            "timeout": 90
+          }
+        ]
+      }
+    ]
+  }
+}
