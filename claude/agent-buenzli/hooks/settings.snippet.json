@@ -7,7 +7,7 @@
           {
             "type": "command",
             "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude session_start",
-            "timeout": 20
+            "timeout": 25
           }
         ]
       }
@@ -40,7 +40,7 @@
           {
             "type": "command",
             "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude pre_shell",
-            "timeout": 90
+            "timeout": 180
           }
         ]
       }
@@ -52,7 +52,7 @@
           {
             "type": "command",
             "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude post_edit",
-            "timeout": 110
+            "timeout": 155
           }
         ]
       },
@@ -62,7 +62,7 @@
           {
             "type": "command",
             "command": "f=\"<plugin folder>/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook claude post_shell",
-            "timeout": 90
+            "timeout": 135
           }
         ]
       }
