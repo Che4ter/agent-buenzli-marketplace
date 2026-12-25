@@ -37,7 +37,7 @@
             "type": "command",
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex pre_shell",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex pre_shell }",
-            "timeout": 180,
+            "timeout": 245,
             "statusMessage": "Running staticcheck on the changed Go packages"
           }
         ]
@@ -51,7 +51,7 @@
             "type": "command",
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex post_edit",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex post_edit }",
-            "timeout": 165,
+            "timeout": 185,
             "statusMessage": "Checking edited Elixir lines",
             "additionalContextLimit": 8000
           }
@@ -64,7 +64,7 @@
             "type": "command",
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex post_shell",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex post_shell }",
-            "timeout": 135,
+            "timeout": 155,
             "statusMessage": "Checking edited Elixir lines"
           }
         ]

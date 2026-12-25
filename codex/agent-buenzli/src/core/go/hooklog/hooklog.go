@@ -1,6 +1,6 @@
 // Package hooklog writes the hook log: one JSON line per event to $BUENZLI_CREDO_LOG when it is
 // set (the log the Elixir Credo hook and the adapters write), or to the file another variable names
-// (EventTo: the Go hooks' $BUENZLI_GO_LOG).
+// (EventTo: the Go hooks' $BUENZLI_GO_LOG, the Rust hooks' $BUENZLI_RUST_LOG).
 //
 // The Logger of a run travels in its context (NewContext, FromContext): `buenzli explain`
 // constructs a muted one, so a report writes no record, while a hook run's context carries none
@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"os"
 
+	"github.com/Che4ter/agent-buenzli/core/go/internal/logappend"
 	"github.com/Che4ter/agent-buenzli/core/go/internal/version"
 )
 
@@ -72,10 +73,5 @@ func (l Logger) EventTo(variable string, record map[string]any, hook string) {
 		return
 	}
 	// 0600 like the instruction log: the records name the user's project paths
-	f, err := os.OpenFile(path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
-	if err != nil {
-		return
-	}
-	_, _ = f.Write(buf.Bytes()) // one write per line, so concurrent hooks do not interleave
-	_ = f.Close()               // best-effort log file; a failed close loses nothing the hook needs
+	_ = logappend.Line(path, buf.Bytes()) // best-effort log file: a lost line loses nothing the hook needs
 }
