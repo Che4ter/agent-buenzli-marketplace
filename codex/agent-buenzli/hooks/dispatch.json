@@ -530,7 +530,8 @@
       "shell": true,
       "suffixes": [
         ".ex",
-        ".exs"
+        ".exs",
+        ".heex"
       ]
     },
     {
