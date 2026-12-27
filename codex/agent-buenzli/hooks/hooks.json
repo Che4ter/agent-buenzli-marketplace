@@ -37,7 +37,7 @@
             "type": "command",
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex pre_shell",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex pre_shell }",
-            "timeout": 245,
+            "timeout": 275,
             "statusMessage": "Running staticcheck on the changed Go packages"
           }
         ]
