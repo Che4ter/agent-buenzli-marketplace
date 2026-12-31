@@ -9,7 +9,7 @@
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex session_start",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex session_start }",
             "timeout": 35,
-            "statusMessage": "Loading the project rule digest",
+            "statusMessage": "agent-buenzli: Loading the project rules",
             "additionalContextLimit": 16000
           }
         ]
@@ -23,7 +23,7 @@
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex subagent_start",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex subagent_start }",
             "timeout": 20,
-            "statusMessage": "Loading the project rule digest",
+            "statusMessage": "agent-buenzli: Loading the project rules",
             "additionalContextLimit": 16000
           }
         ]
@@ -38,7 +38,7 @@
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex pre_shell",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex pre_shell }",
             "timeout": 275,
-            "statusMessage": "Running staticcheck on the changed Go packages"
+            "statusMessage": "agent-buenzli: Checking the command"
           }
         ]
       }
@@ -52,7 +52,7 @@
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex post_edit",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex post_edit }",
             "timeout": 185,
-            "statusMessage": "Checking edited Elixir lines",
+            "statusMessage": "agent-buenzli: Checking the edited files",
             "additionalContextLimit": 8000
           }
         ]
@@ -65,7 +65,7 @@
             "command": "f=\"${PLUGIN_ROOT}/bin/buenzli\"; [ -x \"$f\" ] || exit 0; exec \"$f\" hook codex post_shell",
             "commandWindows": "$f = \"$env:PLUGIN_ROOT\\bin\\buenzli-windows-$($env:PROCESSOR_ARCHITECTURE.ToLower()).exe\"; if (Test-Path -LiteralPath $f) { & $f hook codex post_shell }",
             "timeout": 155,
-            "statusMessage": "Checking edited Elixir lines"
+            "statusMessage": "agent-buenzli: Checking the changed files"
           }
         ]
       }
